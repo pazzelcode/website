@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta SEO Dasar -->
+    <meta name="description" content="PazzelCode adalah penyedia jasa pembuatan website dan pengembangan aplikasi web profesional untuk bisnis lokal, UMKM, dan skala enterprise.">
+    <meta name="keywords" content="jasa pembuatan website, aplikasi web, web developer lokal, PazzelCode">
+    
+    <title>PazzelCode - Jasa Pembuatan Website & Aplikasi Web Profesional</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --primary-color: #0f172a; /* Biru Gelap Profesional */
+            --secondary-color: #3b82f6; /* Biru Cerah */
+            --text-dark: #334155;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: #ffffff;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Teks Penanda (Section Tag) */
+        .section-tag {
+            display: inline-block;
+            color: var(--secondary-color);
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 0.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav ul li a {
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn-contact {
+            background-color: var(--secondary-color);
+            padding: 0.4rem 1.2rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+            color: white !important;
+        }
+
+        .btn-contact:hover {
+            background-color: #2563eb;
+        }
+
+        /* Hamburger Menu Icon */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-btn-mobile {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1352&q=80') center/cover;
+            color: var(--text-light);
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+            color: #cbd5e1;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: #2563eb;
+            transform: translateY(-3px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 5%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Tentang Kami Section */
+        .about {
+            padding: 5rem 5%;
+            background-color: #ffffff;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            font-size: 1.05rem;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .feature-item .icon {
+            background-color: var(--bg-light);
+            color: var(--secondary-color);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+
+        .feature-item h4 {
+            color: var(--primary-color);
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-item p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        /* Call to Action */
+        .cta {
+            padding: 4rem 5%;
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            padding: 3rem 5% 1rem 5%;
+            text-align: center;
+        }
+
+        footer p {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-btn-desktop {
+                display: none; /* Sembunyikan tombol kontak di luar menu pada mobile */
+            }
+
+            /* Memunculkan Hamburger Icon */
+            .hamburger {
+                display: flex;
+            }
+
+            /* Modifikasi Menu untuk Mobile */
+            nav {
+                position: absolute;
+                top: 100%;
+                left: -100%; /* Sembunyikan ke kiri secara default */
+                width: 100%;
+                background-color: var(--primary-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+                transition: 0.3s ease-in-out;
+            }
+
+            nav.active {
+                left: 0; /* Tarik menu ke dalam layar saat diklik */
+            }
+
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+            }
+
+            .nav-btn-mobile {
+                display: block; /* Tampilkan tombol CTA di dalam menu saat mode mobile */
+                margin-top: 1rem;
+            }
+
+            /* Animasi Hamburger Icon menjadi X */
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero {
+                padding: 4rem 5%;
+            }
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Logo & Navigasi -->
+    <header>
+        <div class="logo">
+            <a href="#beranda" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                <img src="pazzelcode-logo.png" alt="Logo" style="height: 38px; width: auto; display: block;">
+                <span style="font-size: 1.5rem; font-weight: 700;"><span style="color: white;">Pazzel</span><span style="color: var(--secondary-color);">Code</span></span>
+            </a>
+        </div>
+        
+        <!-- Hamburger Icon -->
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#tentang">Tentang Kami</a></li>
+                <!-- Tombol ini hanya muncul di dalam menu saat dibuka via HP -->
+                <li class="nav-btn-mobile"><a href="#kontak" class="btn-contact">Hubungi Kami</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Tombol ini hanya muncul di desktop -->
+        <a href="#kontak" class="btn-contact nav-btn-desktop">Hubungi Kami</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <h1>Solusi Digital Profesional untuk Bisnis Anda</h1>
+        <p>PazzelCode hadir untuk membantu Anda merancang, mengembangkan, dan mengelola aplikasi web serta website skala lokal hingga enterprise. Tingkatkan kredibilitas bisnis Anda di era digital bersama kami.</p>
+        <a href="harga-paket.html" class="btn-primary">Mulai Proyek Anda</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="services">
+        <!-- Tambahan Section Tag agar seragam dengan Tentang Kami -->
+        <div style="text-align: center;">
+            <span class="section-tag">Layanan Kami</span>
+            <h2 class="section-title">Solusi Digital yang Kami Tawarkan</h2>
+        </div>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <div class="service-icon">💻</div>
+                <h3>Pengembangan Web App</h3>
+                <p>Pembuatan sistem berbasis web yang kompleks seperti sistem kasir (POS), sistem manajemen perusahaan (ERP), portal akademik, dan aplikasi kustom lainnya.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Jasa Pembuatan Website</h3>
+                <p>Membangun website Company Profile untuk UMKM dan perusahaan lokal yang responsif, modern, dan dirancang khusus untuk meningkatkan kepercayaan pelanggan.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🛒</div>
+                <h3>Website E-Commerce</h3>
+                <p>Bawa toko offline Anda menjadi online. Kami membuat toko online yang aman, mudah dikelola, dan terintegrasi dengan berbagai metode pembayaran lokal.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚀</div>
+                <h3>Maintenance & SEO</h3>
+                <p>Kami tidak hanya membuat, tapi juga memastikan website Anda tetap aman, cepat, bebas error, serta mudah ditemukan di halaman pertama Google.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Tentang Kami Section -->
+    <section id="tentang" class="about">
+        <!-- Struktur Container yang sebelumnya hilang, sudah dikembalikan -->
+        <div class="about-container">
+            <div class="about-content">
+                <span class="section-tag">Tentang Kami</span>
+                <h2>Menyusun Kepingan Ide Menjadi Solusi Nyata</h2>
+                <p><strong>PazzelCode</strong> adalah mitra teknologi terpercaya yang berdedikasi untuk membantu bisnis lokal, UMKM, hingga skala enterprise bertransformasi ke ekosistem digital. Kami percaya bahwa setiap entitas bisnis berhak memiliki fondasi digital yang kuat, modern, dan fungsional.</p>
+                <p>Layaknya menyusun *puzzle*, kami merangkai baris demi baris kode dengan presisi tingkat tinggi untuk menciptakan aplikasi web dan website yang tidak hanya menarik secara visual, tetapi juga optimal secara performa.</p>
+                
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="icon">🎯</div>
+                        <div>
+                            <h4>Fokus Pada Target</h4>
+                            <p>Sistem dirancang khusus untuk memecahkan masalah operasional Anda.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">⚡</div>
+                        <div>
+                            <h4>Performa Stabil</h4>
+                            <p>Kode yang bersih menjamin loading cepat dan responsif di semua perangkat.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🤝</div>
+                        <div>
+                            <h4>Dukungan Penuh</h4>
+                            <p>Pendampingan dan pemeliharaan berkesinambungan pasca peluncuran proyek.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="icon">🔒</div>
+                        <div>
+                            <h4>Keamanan Data</h4>
+                            <p>Penerapan standar keamanan terkini untuk melindungi aset digital Anda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <!-- Penambahan loading="lazy" pada gambar untuk optimasi kecepatan -->
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="Tim PazzelCode Bekerja" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA / Kontak -->
+    <section id="kontak" class="cta">
+        <h2>Siap Mendigitalkan Bisnis Anda?</h2>
+        <p style="margin-bottom: 2rem; color: #cbd5e1;">Konsultasikan kebutuhan aplikasi atau website Anda secara gratis dengan tim ahli PazzelCode.</p>
+        <a href="mailto:pazzelcode@gmail.com" class="btn-primary" style="background-color: white; color: var(--primary-color);">Email Kami Sekarang</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo" style="display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 1rem;">
+            <img src="pazzelcode-logo.png" alt="PazzelCode Logo" style="height: 40px; width: auto; margin-bottom: 10px;">
+            <span style="font-size: 1.5rem; font-weight: 700; "><span style="color: white;">Pazzel</span><span style="color: var(--secondary-color);">Code</span></span>
+        </div>
+        <p>Spesialis Pembuatan Website & Aplikasi Web Profesional di Indonesia.</p>
+        <p>&copy; 2026 PazzelCode. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <!-- JavaScript untuk interaksi Hamburger Menu -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        // Fungsi untuk membuka/menutup menu saat icon diklik
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Menutup menu secara otomatis saat salah satu link menu diklik (UX yang baik)
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
+

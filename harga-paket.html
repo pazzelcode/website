@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harga & Paket - PazzelCode</title>
+      <!-- Meta SEO Halaman Harga -->
+    <meta name="description" content="Daftar harga jasa pembuatan website, aplikasi kasir, toko online, dan layanan SEO profesional dari PazzelCode. Temukan paket terbaik untuk bisnis Anda.">
+    <meta name="keywords" content="harga pembuatan website, jasa buat aplikasi web, biaya toko online, pazzelcode">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset & Variables (Sama dengan index.html) */
+        :root {
+            --primary-color: #0f172a;
+            --secondary-color: #3b82f6;
+            --accent-color: #2563eb;
+            --text-dark: #334155;
+            --text-light: #f8fafc;
+            --bg-light: #f1f5f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Ttambahkan kode ini untuk membuat efek scroll halus */
+        html {
+            scroll-behavior: smooth;
+        }
+      
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary-color);
+        }
+
+        .btn-back {
+            background-color: transparent;
+            border: 1px solid var(--secondary-color);
+            color: var(--secondary-color);
+            padding: 0.5rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+                /* Page Header yang Dioptimalkan */
+        .page-header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2.5rem 5% 2rem 5%; /* Diperkecil dari 4rem agar jarak lebih rapat dengan header */
+        }
+
+        .page-header h1 {
+            font-size: 1.8rem; /* Diperkecil dari 2.5rem agar lebih proporsional */
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+
+        .page-header p {
+            color: #cbd5e1;
+            font-size: 1rem; /* Sedikit disesuaikan agar rapi */
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 4rem 5%;
+        }
+
+        .service-category {
+            margin-bottom: 5rem;
+        }
+
+        .category-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-weight: 700;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 1rem;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.05) translateY(-5px);
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: #64748b;
+            font-weight: 400;
+        }
+
+        .plan-desc {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        .btn-buy {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--bg-light);
+            color: var(--primary-color);
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.popular .btn-buy {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            padding: 3rem 5% 1rem 5%;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .pricing-card.popular {
+                transform: scale(1);
+            }
+            .pricing-card.popular:hover {
+                transform: translateY(-5px);
+            }
+            nav ul {
+                display: none;
+            }
+        }
+
+                /* Kategori Navigasi Cepat */
+        .category-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2.5rem;
+        }
+
+        .cat-link {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.3s;
+        }
+
+        .cat-link:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Offset agar saat di-klik, judul tidak tertutup oleh navbar yang lengket di atas */
+        .service-category {
+            margin-bottom: 5rem;
+            scroll-margin-top: 100px; 
+        }
+
+                /* FAQ Section */
+        .faq-section {
+            padding: 5rem 5%;
+            background-color: white;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1.2rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .faq-question:hover h4 {
+            color: var(--secondary-color);
+        }
+
+        .faq-question h4 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+            margin: 0;
+            padding-right: 20px;
+        }
+
+        .faq-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer p {
+            padding-top: 1rem;
+            color: #64748b;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        /* Kelas aktif saat FAQ dibuka */
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg); /* Mengubah ikon + menjadi x */
+            color: #ef4444; /* Warna merah saat terbuka */
+        }
+
+                /* Floating WhatsApp Button */
+        .float-wa {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 50px;
+            right: 50px;
+            background-color: #25d366; /* Warna hijau khas WhatsApp */
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            animation: pulse-wa 2s infinite; /* Efek berdenyut */
+        }
+
+        .float-wa:hover {
+            transform: translateY(-5px) scale(1.05);
+            background-color: #128c7e; /* Hijau lebih gelap saat di-hover */
+        }
+
+        .wa-icon {
+            width: 35px;
+            height: 35px;
+            fill: currentColor;
+        }
+
+        /* Animasi berdenyut */
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Penyesuaian ukuran untuk tampilan Mobile (HP) */
+        @media (max-width: 768px) {
+            .float-wa {
+                width: 50px;
+                height: 50px;
+                bottom: 40px;
+                right: 40px;
+            }
+            .wa-icon {
+                width: 30px;
+                height: 30px;
+            }
+        }
+
+              /* Custom Plan CTA Banner */
+        .custom-cta-section {
+            padding: 4rem 5%;
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .custom-cta-box {
+            background: linear-gradient(135deg, var(--primary-color), #1e293b);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            max-width: 1000px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .custom-cta-box h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .custom-cta-box p {
+            font-size: 1.1rem;
+            color: #cbd5e1;
+            max-width: 700px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-custom-wa {
+            display: inline-block;
+            background-color: #25d366;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+        }
+
+        .btn-custom-wa:hover {
+            background-color: #128c7e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.6);
+        }
+
+                /* Hamburger Menu Icon untuk Mobile */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .nav-btn-mobile {
+            display: none;
+        }
+
+        /* Penyesuaian Media Query untuk Mobile (max-width: 768px) */
+        @media (max-width: 768px) {
+            .btn-back {
+                display: none; /* Sembunyikan tombol kembali biasa di luar menu pada mobile */          
+            }
+
+            .hamburger {
+                display: flex; /* Tampilkan ikon garis tiga di HP */
+            }
+
+            nav {
+                position: absolute;
+                top: 100%;
+                left: -100%; /* Sembunyikan menu ke samping kiri secara default */
+                width: 100%;
+                background-color: var(--primary-color);
+                box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+                transition: 0.3s ease-in-out;
+            }
+
+            nav.active {
+                left: 0; /* Munculkan menu saat ikon hamburger diklik */
+            }
+
+            nav ul {
+                display: flex;
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 0;
+                gap: 1.5rem;
+            }
+
+            .nav-btn-mobile {
+                display: block; /* Tampilkan tombol kembali di dalam menu mobile */
+            }
+
+            /* Animasi Hamburger Berubah Menjadi Silang (X) */
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+          #desktop-back {
+                display: none !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+        <!-- Header / Navigasi yang Dioptimalkan -->
+        <!-- Header / Navigasi yang Dioptimalkan untuk Mobile & Desktop -->
+    <header>
+        <div class="logo">
+            <a href="index.html" style="display: flex; align-items: center; gap: 8px; text-decoration: none;">
+                <img src="pazzelcode-logo.png" alt="Logo" style="height: 38px; width: auto; display: block;">
+                <span style="font-size: 1.5rem; font-weight: 700;"><span style="color: white;">Pazzel</span><span style="color: var(--secondary-color);">Code</span></span>
+            </a>
+        </div>
+
+        <!-- Ikon Garis Tiga (Hamburger) untuk HP -->
+        <div class="hamburger" id="hamburger">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="index.html#layanan">Layanan</a></li>
+                <li><a href="index.html#tentang">Tentang Kami</a></li>
+                <!-- Tombol khusus yang hanya muncul di dalam menu HP -->
+                <li class="nav-btn-mobile"><a href="index.html" class="btn-back" style="display: inline-block;">Kembali</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Tombol Kembali untuk Tampilan Desktop -->
+        <a href="index.html" class="btn-back" style="display: inline-block;" id="desktop-back">Kembali</a>
+    </header>
+
+        <!-- Page Header & Navigasi Cepat -->
+    <section class="page-header">
+        <h1>Pilih Paket Sesuai Kebutuhan Anda</h1>
+        <p>Harga transparan, terjangkau, dan tanpa biaya tersembunyi. Dapatkan website dan aplikasi berkualitas untuk bisnis Anda.</p>
+        
+        <!-- Tombol Navigasi Kategori -->
+        <div class="category-nav">
+            <a href="#website" class="cat-link">Website Profil</a>
+            <a href="#webapp" class="cat-link">Web App & Sistem</a>
+            <a href="#ecommerce" class="cat-link">Toko Online</a>
+            <a href="#seo" class="cat-link">Maintenance & SEO</a>
+        </div>
+    </section>
+
+    <!-- Pricing Sections -->
+    <div class="pricing-section">
+
+        <!-- 1. Jasa Pembuatan Website (Company Profile) -->
+        <div id="website" class="service-category">
+    <h2 class="category-title">🌐 Jasa Pembuatan Website (Company Profile)</h2>
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Basic</h3>
+                    <div class="plan-price">Rp 999<span>.000</span></div>
+                    <p class="plan-desc">Cocok untuk UMKM pemula</p>
+                    <ul class="features-list">
+                        <li>1 Halaman (Landing Page)</li>
+                        <li>Desain Template Premium</li>
+                        <li>Gratis Hosting & Sub-domain 1 Tahun</li>
+                        <li>Integrasi WhatsApp</li>
+                        <li>Sertifikat Keamanan SSL</li>
+                    </ul>
+                    <!-- Tombol untuk Paket Basic -->
+<a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20Jasa%20Pembuatan%20Website%20(Paket%20Basic).%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <!-- Premium -->
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Paling Diminati</div>
+                    <h3 class="plan-name">Premium</h3>
+                    <div class="plan-price">Rp 2.499<span>.000</span></div>
+                    <p class="plan-desc">Standar profesional perusahaan</p>
+                    <ul class="features-list">
+                        <li>Hingga 5 Halaman Custom</li>
+                        <li>Gratis Domain (.com/.id) 1 Tahun</li>
+                        <li>Email Bisnis Profesional</li>
+                        <li>Optimasi Kecepatan Website</li>
+                        <li>SEO Basic (On-page)</li>
+                        <li>Revisi Desain 2x</li>
+                    </ul>
+                    <!-- Tombol untuk Paket Premium -->
+<a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20Jasa%20Pembuatan%20Website%20(Paket%20Premium).%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <!-- Enterprise -->
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise</h3>
+                    <div class="plan-price">Rp 4.999<span>.000</span></div>
+                    <p class="plan-desc">Fitur lengkap dan kustomisasi penuh</p>
+                    <ul class="features-list">
+                        <li>Halaman Unlimited</li>
+                        <li>Desain UI/UX Eksklusif</li>
+                        <li>High-Performance Cloud Hosting</li>
+                        <li>Gratis Copywriting/Penulisan Konten</li>
+                        <li>Setup Google Analytics & Facebook Pixel</li>
+                        <li>Prioritas Support 24/7</li>
+                    </ul>
+                    <!-- Tombol untuk Paket Enterprise -->
+<a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20Jasa%20Pembuatan%20Website%20(Paket%20Enterprise).%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+
+                <!-- 2. Pengembangan Web App (POS/ERP) -->
+        <div id="webapp" class="service-category">
+    <h2 class="category-title">💻 Pengembangan Web App (Sistem Kustom)</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Basic App</h3>
+                    <div class="plan-price">Rp 2.999<span>.000</span></div>
+                    <p class="plan-desc">Sistem kasir/admin sederhana</p>
+                    <ul class="features-list">
+                        <li>Modul Standar (CRUD)</li>
+                        <li>Maksimal 3 Hak Akses (User Role)</li>
+                        <li>Database Server Standar</li>
+                        <li>Laporan Sederhana (Print PDF)</li>
+                        <li>Masa Pengerjaan ~14 Hari</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Pengembangan%20Web%20App%20paket%20Basic%20App.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Direkomendasikan</div>
+                    <h3 class="plan-name">Premium App</h3>
+                    <div class="plan-price">Rp 6.999<span>.000</span></div>
+                    <p class="plan-desc">Sistem manajemen menengah</p>
+                    <ul class="features-list">
+                        <li>Modul Custom (Sesuai Alur Bisnis)</li>
+                        <li>Unlimited Hak Akses</li>
+                        <li>Export Laporan (Excel, PDF, CSV)</li>
+                        <li>Dashboard Interaktif (Grafik)</li>
+                        <li>Cloud Database Terenkripsi</li>
+                        <li>Garansi Bug/Error 3 Bulan</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Pengembangan%20Web%20App%20paket%20Premium%20App.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Enterprise App</h3>
+                    <div class="plan-price">Mulai Rp 14.999<span>.000</span></div>
+                    <p class="plan-desc">Sistem skala besar (ERP kompleks)</p>
+                    <ul class="features-list">
+                        <li>Full Kustomisasi Modul</li>
+                        <li>Integrasi API Pihak Ketiga (Payment, Kurir)</li>
+                        <li>Arsitektur Microservices / High Load</li>
+                        <li>Private Cloud / Dedicated Server</li>
+                        <li>Dokumentasi Teknis Lengkap</li>
+                        <li>Maintenance Gratis 6 Bulan</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Pengembangan%20Web%20App%20paket%20Enterprise%20App.%20Bisa%20konsultasi%20lebih%20lanjut?" target="_blank" class="btn-buy">Konsultasi Dulu</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Website E-Commerce -->
+        <div id="ecommerce" class="service-category">
+    <h2 class="category-title">🛒 Website E-Commerce (Toko Online)</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Starter Store</h3>
+                    <div class="plan-price">Rp 1.999<span>.000</span></div>
+                    <ul class="features-list">
+                        <li>Upload Maks 50 Produk</li>
+                        <li>Keranjang Belanja (Cart)</li>
+                        <li>Checkout via WhatsApp</li>
+                        <li>Desain E-commerce Responsif</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Website%20E-Commerce%20paket%20Starter%20Store.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Best Seller</div>
+                    <h3 class="plan-name">Pro Store</h3>
+                    <div class="plan-price">Rp 4.999<span>.000</span></div>
+                    <ul class="features-list">
+                        <li>Produk Unlimited</li>
+                        <li>Otomatis Hitung Ongkir (JNE, J&T, dll)</li>
+                        <li>Payment Gateway (Transfer Bank, e-Wallet)</li>
+                        <li>Manajemen Stok & Diskon</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Website%20E-Commerce%20paket%20Pro%20Store.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Advance Store</h3>
+                    <div class="plan-price">Rp 9.999<span>.000</span></div>
+                    <ul class="features-list">
+                        <li>Fitur Multi-Vendor (Sistem Marketplace)</li>
+                        <li>Sistem Point / Membership Pelanggan</li>
+                        <li>Dapat diakses sebagai Aplikasi (PWA)</li>
+                        <li>Dedicated Hosting E-commerce</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20dengan%20layanan%20Website%20E-Commerce%20paket%20Advance%20Store.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Pilih Paket</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Maintenance & SEO -->
+        <div id="seo" class="service-category">
+    <h2 class="category-title">🚀 Maintenance & SEO (Per Bulan)</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Basic Care</h3>
+                    <div class="plan-price">Rp 499<span>.000</span> /bln</div>
+                    <ul class="features-list">
+                        <li>Backup Database Bulanan</li>
+                        <li>Update Sistem & Keamanan</li>
+                        <li>Uptime Monitoring 99%</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20berlangganan%20Maintenance%20%26%20SEO%20paket%20Basic%20Care.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Berlangganan</a>
+                </div>
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Efektif</div>
+                    <h3 class="plan-name">SEO Plus</h3>
+                    <div class="plan-price">Rp 1.499<span>.000</span> /bln</div>
+                    <ul class="features-list">
+                        <li>Backup Mingguan</li>
+                        <li>Optimasi Kecepatan (PageSpeed)</li>
+                        <li>Optimasi 3 Keyword SEO Lokal</li>
+                        <li>Laporan Analitik Bulanan</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20berlangganan%20Maintenance%20%26%20SEO%20paket%20SEO%20Plus.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Berlangganan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Growth Care</h3>
+                    <div class="plan-price">Rp 2.999<span>.000</span> /bln</div>
+                    <ul class="features-list">
+                        <li>Maintenance Harian & Real-time</li>
+                        <li>10+ Keyword SEO Nasional</li>
+                        <li>Penulisan 4 Artikel Blog SEO/Bulan</li>
+                        <li>Prioritas Perbaikan Error < 24 Jam</li>
+                    </ul>
+                    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20tertarik%20berlangganan%20Maintenance%20%26%20SEO%20paket%20Growth%20Care.%20Bisa%20minta%20info%20lebih%20lanjut?" target="_blank" class="btn-buy">Berlangganan</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <!-- FAQ Section -->
+    <section class="faq-section">
+        <h2 class="category-title" style="border: none;">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+        <div class="faq-container">
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Apakah ada biaya tambahan (hidden fee)?</h4>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tidak ada. Harga yang tertera adalah harga final sesuai dengan fitur yang didapatkan di masing-masing paket. Biaya tambahan hanya berlaku jika Anda meminta fitur khusus (custom) di luar dari spesifikasi paket yang disepakati di awal.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Berapa lama proses pembuatan website atau aplikasi?</h4>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Waktu pengerjaan bervariasi. Untuk Website Profile (Basic/Premium) memakan waktu 3-7 hari kerja. Sedangkan untuk Aplikasi Web Custom dan E-Commerce memakan waktu sekitar 14 hingga 30 hari kerja tergantung tingkat kerumitannya.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Apakah saya mendapatkan akses cPanel atau Hosting?</h4>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Ya, untuk paket tertentu (Premium dan Enterprise), Anda akan mendapatkan hak akses penuh ke cPanel. Namun, kami sangat menyarankan untuk membiarkan tim kami yang mengelola server agar keamanan sistem tetap terjamin jika Anda berlangganan paket Maintenance.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Bagaimana sistem pembayarannya?</h4>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Pembayaran dilakukan secara bertahap (Termin). Biasanya kami menetapkan Down Payment (DP) sebesar 50% di awal proyek sebagai tanda jadi, dan sisa 50% dibayarkan setelah proyek selesai 100% dan siap di-online-kan.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Apakah saya bisa request fitur di luar paket yang ada?</h4>
+                    <span class="faq-icon">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Tentu saja! Kami sangat fleksibel. Jika kebutuhan bisnis Anda unik, silakan hubungi kami via WhatsApp untuk berkonsultasi, dan kami akan membuatkan penawaran harga khusus (Custom Plan) untuk Anda.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+      <!-- Custom Plan CTA Banner -->
+    <section class="custom-cta-section">
+        <div class="custom-cta-box">
+            <h3>Butuh Solusi Kustom untuk Bisnis Anda?</h3>
+            <p>Tidak menemukan paket yang sesuai? Mari diskusikan kebutuhan spesifik Anda untuk mendapatkan penawaran khusus.</p>
+            <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20ingin%20berdiskusi%20mengenai%20kebutuhan%20kustom%20untuk%20proyek%20saya." target="_blank" class="btn-custom-wa">Konsultasi Kustom Sekarang</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo" style="display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 1rem;">
+    <img src="pazzelcode-logo.png" alt="PazzelCode Logo" style="height: 40px; width: auto; margin-bottom: 10px;">
+    <span style="font-size: 1.5rem; font-weight: 700; "><span style="color: white;">Pazzel</span><span style="color: var(--secondary-color);">Code</span></span>
+</div>
+        <p>Spesialis Pembuatan Website & Aplikasi Web Profesional di Indonesia.</p>
+        <p>&copy; 2026 PazzelCode. Hak Cipta Dilindungi.</p>
+    </footer>
+    <!-- Script untuk Animasi FAQ -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const faqItems = document.querySelectorAll(".faq-item");
+
+            faqItems.forEach(item => {
+                const question = item.querySelector(".faq-question");
+                const answer = item.querySelector(".faq-answer");
+
+                question.addEventListener("click", () => {
+                    // Menutup FAQ lain jika ada yang terbuka (opsional, agar lebih rapi)
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove("active");
+                            otherItem.querySelector(".faq-answer").style.maxHeight = null;
+                        }
+                    });
+
+                    // Buka/tutup FAQ yang diklik
+                    item.classList.toggle("active");
+                    
+                    if (item.classList.contains("active")) {
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    } else {
+                        answer.style.maxHeight = null;
+                    }
+                });
+            });
+        });
+    </script>
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285759695969?text=Halo%20PazzelCode,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20dan%20harga%20paket%20pembuatan%20website/aplikasi." target="_blank" class="float-wa" title="Konsultasi via WhatsApp">
+        <!-- Ikon WhatsApp SVG -->
+        <svg viewBox="0 0 32 32" class="wa-icon" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 2a13 13 0 0 0-11 20l-2 5 5.5-1.5A13 13 0 1 0 16 2zm0 24a10.8 10.8 0 0 1-5.5-1.5l-3.5 1 1-3.5A11 11 0 1 1 16 26zm6-8.5c-.3-.2-1.8-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.3-.3.3-.6.2-.3-.1-1.3-.5-2.5-1.5-1-1-1.5-1.5-1.7-1.8-.2-.3 0-.5.2-.6.2-.2.4-.4.6-.6.2-.2.3-.4.4-.7s.1-.5 0-.7c-.1-.2-.7-1.7-1-2.4-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1 1-1 2.5s1 2.8 1.2 3.1c.2.3 2.1 3.2 5 4.5 2.9 1.2 2.9.9 3.4.8.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.1-1.4-.1-.2-.3-.3-.6-.5z"/>
+        </svg>
+    </a>
+    <!-- Script untuk Interaksi Hamburger Menu di Mobile -->
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Menutup menu otomatis saat salah satu link diklik
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+
+</body>
+</html>
